@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智慧零售交易系统 — 需求分析报告</title>
+<style>
+:root {
+  --primary:#4f46e5; --primary-light:#818cf8; --primary-dark:#3730a3;
+  --success:#16a34a; --warning:#d97706; --danger:#dc2626;
+  --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb;
+  --gray-300:#d1d5db; --gray-400:#9ca3af; --gray-500:#6b7280;
+  --gray-600:#4b5563; --gray-700:#374151; --gray-900:#111827;
+  --r:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+     color:var(--gray-700);background:var(--gray-50);line-height:1.75}
+
+/* ── Cover ── */
+.cover{
+  background:linear-gradient(135deg,#1e1b4b 0%,var(--primary-dark) 40%,var(--primary) 75%,var(--primary-light) 100%);
+  color:#fff;padding:72px 40px 56px;text-align:center;position:relative;overflow:hidden;
+}
+.cover::before{
+  content:"";position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.cover .chip{
+  display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  border-radius:20px;padding:5px 18px;font-size:12px;letter-spacing:2px;margin-bottom:20px;
+  text-transform:uppercase;position:relative;
+}
+.cover h1{font-size:44px;font-weight:800;letter-spacing:3px;margin-bottom:10px;position:relative}
+.cover .en{font-size:16px;opacity:.75;letter-spacing:1px;margin-bottom:36px;position:relative}
+.cover .meta{
+  display:inline-grid;grid-template-columns:repeat(4,auto);gap:0;
+  border:1px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden;position:relative;
+}
+.cover .meta-item{padding:14px 28px;font-size:13px;border-right:1px solid rgba(255,255,255,.15)}
+.cover .meta-item:last-child{border-right:none}
+.cover .meta-item dt{opacity:.6;font-size:11px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.cover .meta-item dd{font-weight:700;font-size:15px}
+
+/* ── Page ── */
+.page{max-width:1080px;margin:0 auto;padding:36px 28px 80px}
+
+/* ── TOC ── */
+.toc{background:#fff;border-radius:var(--r);box-shadow:0 1px 4px rgba(0,0,0,.08);
+     padding:26px 30px;margin-bottom:36px}
+.toc-title{font-size:16px;font-weight:700;color:var(--primary);margin-bottom:14px;
+           padding-bottom:10px;border-bottom:2px solid var(--primary)}
+.toc-cols{display:grid;grid-template-columns:1fr 1fr;gap:2px 40px}
+.toc a{color:var(--gray-700);text-decoration:none;font-size:14px;
+       display:flex;align-items:center;gap:8px;padding:4px 0}
+.toc a:hover{color:var(--primary)}
+.toc a .n{color:var(--primary);font-weight:700;font-size:12px;min-width:20px}
+
+/* ── Section ── */
+.sec{background:#fff;border-radius:var(--r);box-shadow:0 1px 4px rgba(0,0,0,.08);
+     padding:34px 38px;margin-bottom:28px}
+.sec-hd{display:flex;align-items:center;gap:14px;margin-bottom:26px;
+        padding-bottom:14px;border-bottom:2px solid var(--gray-100)}
+.sec-num{background:var(--primary);color:#fff;font-size:12px;font-weight:800;
+         border-radius:6px;padding:3px 11px;flex-shrink:0;letter-spacing:.5px}
+.sec h2{font-size:21px;color:var(--gray-900);font-weight:700}
+.sec h3{font-size:16px;color:var(--primary-dark);margin:22px 0 10px;font-weight:700}
+.sec h4{font-size:14px;color:var(--gray-700);margin:14px 0 7px;font-weight:700}
+.sec p{margin-bottom:10px;font-size:15px}
+.sec ul{padding-left:20px;margin:6px 0 12px}
+.sec li{margin:5px 0;font-size:14px}
+
+/* ── Callout ── */
+.callout{display:flex;gap:14px;padding:14px 18px;border-radius:var(--r);margin:14px 0}
+.callout-info{background:#eef2ff;border-left:4px solid var(--primary)}
+.callout-warn{background:#fffbeb;border-left:4px solid var(--warning)}
+.callout-danger{background:#fef2f2;border-left:4px solid var(--danger)}
+.callout-success{background:#f0fdf4;border-left:4px solid var(--success)}
+.callout .ci{font-size:18px;flex-shrink:0;line-height:1.4}
+.callout .ct{font-size:14px;color:var(--gray-700)}
+.callout .ct strong{display:block;margin-bottom:3px;font-size:13px;color:var(--gray-900)}
+
+/* ── Table ── */
+.tw{overflow-x:auto;margin:10px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--primary);color:#fff;padding:9px 13px;text-align:left;font-weight:600}
+th:first-child{border-radius:6px 0 0 0} th:last-child{border-radius:0 6px 0 0}
+td{padding:8px 13px;border-bottom:1px solid var(--gray-100);vertical-align:top}
+tr:nth-child(even) td{background:var(--gray-50)}
+tr:hover td{background:#eef2ff}
+
+/* ── Tag ── */
+.tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:11.5px;font-weight:700;margin:1px}
+.tp{background:#eef2ff;color:var(--primary)}
+.ts{background:#f0fdf4;color:var(--success)}
+.tw2{background:#fffbeb;color:var(--warning)}
+.td{background:#fef2f2;color:var(--danger)}
+.tg{background:var(--gray-100);color:var(--gray-600)}
+
+/* ── Pain point cards ── */
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:14px 0}
+.pain-card{border-radius:var(--r);padding:18px 20px;border-top:4px solid var(--danger);
+           background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.pain-card .pc-num{font-size:24px;font-weight:800;color:var(--danger);margin-bottom:6px}
+.pain-card .pc-title{font-weight:700;color:var(--gray-900);margin-bottom:6px;font-size:14px}
+.pain-card .pc-desc{font-size:13px;color:var(--gray-500);line-height:1.6}
+
+/* ── Stakeholder ── */
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:14px 0}
+.sh-card{border-radius:var(--r);padding:20px;border:1px solid var(--gray-200);background:var(--gray-50)}
+.sh-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;
+           justify-content:center;font-size:22px;margin-bottom:10px}
+.sh-name{font-weight:700;color:var(--gray-900);margin-bottom:4px;font-size:15px}
+.sh-role{font-size:12px;color:var(--gray-500);margin-bottom:10px}
+.sh-needs{font-size:13px;color:var(--gray-700)}
+.sh-needs li{margin:3px 0}
+
+/* ── Use case ── */
+.uc-block{border:1px solid var(--gray-200);border-radius:var(--r);margin:10px 0;overflow:hidden}
+.uc-head{background:var(--gray-100);padding:10px 16px;font-weight:700;font-size:14px;
+         color:var(--gray-700);display:flex;align-items:center;gap:10px}
+.uc-id{background:var(--primary);color:#fff;font-size:11px;border-radius:4px;padding:2px 8px}
+.uc-body{display:grid;grid-template-columns:120px 1fr;font-size:13px}
+.uc-label{background:var(--gray-50);padding:8px 14px;color:var(--gray-500);font-weight:600;
+          border-bottom:1px solid var(--gray-100)}
+.uc-val{padding:8px 14px;border-bottom:1px solid var(--gray-100);border-left:1px solid var(--gray-100)}
+.uc-label:last-of-type,.uc-val:last-of-type{border-bottom:none}
+
+/* ── Flow ── */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+.flow-step{background:var(--primary);color:#fff;font-size:13px;font-weight:600;
+           border-radius:20px;padding:5px 16px;white-space:nowrap}
+.flow-step.alt{background:var(--gray-200);color:var(--gray-700)}
+.flow-arrow{color:var(--gray-400);font-size:18px}
+
+/* ── Priority matrix ── */
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.matrix-cell{border-radius:var(--r);padding:16px 18px;border:1px solid var(--gray-200)}
+.matrix-cell h4{font-size:13px;margin-bottom:8px}
+.matrix-cell ul{padding-left:16px;font-size:13px}
+.matrix-cell li{margin:3px 0}
+.mc-must{border-top:4px solid var(--danger);background:#fff8f8}
+.mc-should{border-top:4px solid var(--warning);background:#fffdf5}
+.mc-could{border-top:4px solid var(--success);background:#f8fff9}
+.mc-wont{border-top:4px solid var(--gray-300);background:var(--gray-50)}
+.mc-must h4{color:var(--danger)}
+.mc-should h4{color:var(--warning)}
+.mc-could h4{color:var(--success)}
+.mc-wont h4{color:var(--gray-500)}
+
+/* ── Risk ── */
+.risk-row-h{color:var(--danger);font-weight:700}
+.risk-row-m{color:var(--warning);font-weight:700}
+.risk-row-l{color:var(--success);font-weight:700}
+
+/* ── Comparison ── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.cmp-card{border-radius:var(--r);padding:18px 20px;border:1px solid var(--gray-200)}
+.cmp-card.before{border-top:4px solid var(--danger);background:#fff8f8}
+.cmp-card.after{border-top:4px solid var(--success);background:#f8fff9}
+.cmp-card h4{margin-bottom:10px;font-size:14px}
+.cmp-card.before h4{color:var(--danger)}
+.cmp-card.after h4{color:var(--success)}
+.cmp-card ul{padding-left:18px;font-size:13px;color:var(--gray-700)}
+.cmp-card li{margin:5px 0}
+
+/* ── Feasibility ── */
+.feas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+.feas-card{border-radius:var(--r);padding:16px 18px;text-align:center;
+           border:1px solid var(--gray-200);background:var(--gray-50)}
+.feas-score{font-size:36px;font-weight:800;margin-bottom:4px}
+.feas-label{font-size:12px;color:var(--gray-500);margin-bottom:6px}
+.feas-bar{height:6px;border-radius:3px;background:var(--gray-200);margin:8px 0}
+.feas-fill{height:6px;border-radius:3px}
+.feas-desc{font-size:12px;color:var(--gray-600)}
+
+/* ── Trace ── */
+.trace-tag{display:inline-block;background:#eef2ff;color:var(--primary);
+           font-size:11px;border-radius:3px;padding:1px 6px;margin:1px;font-family:monospace}
+
+/* ── Timeline ── */
+.tl{list-style:none;position:relative;padding-left:30px;margin:10px 0}
+.tl::before{content:"";position:absolute;left:11px;top:4px;bottom:4px;
+            width:2px;background:var(--gray-200)}
+.tl li{position:relative;padding:0 0 18px 18px}
+.tl li::before{content:"";position:absolute;left:-19px;top:5px;
+               width:12px;height:12px;border-radius:50%;background:var(--primary);
+               border:2px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl .ph{font-weight:700;color:var(--primary-dark)}
+.tl .dur{font-size:12px;color:var(--gray-400);margin-left:8px}
+.tl p{font-size:13px;color:var(--gray-600);margin-top:3px}
+
+/* ── Print ── */
+@media print{
+  body{background:#fff}
+  .sec,.toc{box-shadow:none;border:1px solid var(--gray-200);page-break-inside:avoid}
+  .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:680px){
+  .cover h1{font-size:28px}
+  .cover .meta{grid-template-columns:1fr 1fr}
+  .sec{padding:22px 18px}
+  .toc-cols{grid-template-columns:1fr}
+  .matrix,.cmp{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="chip">Requirements Analysis Report</div>
+  <h1>智慧零售交易系统</h1>
+  <p class="en">Smart Retail Trading System — 需求分析报告</p>
+  <div class="meta">
+    <div class="meta-item"><dt>文档编号</dt><dd>SRS-RA-001</dd></div>
+    <div class="meta-item"><dt>版本</dt><dd>v1.0</dd></div>
+    <div class="meta-item"><dt>日期</dt><dd>2026-06-05</dd></div>
+    <div class="meta-item"><dt>状态</dt><dd>已评审</dd></div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-title">目录 Contents</div>
+  <div class="toc-cols">
+    <div>
+      <a href="#s1"><span class="n">01</span>项目背景与目标分析</a>
+      <a href="#s2"><span class="n">02</span>现状调研与痛点分析</a>
+      <a href="#s3"><span class="n">03</span>利益相关方分析</a>
+      <a href="#s4"><span class="n">04</span>业务流程分析</a>
+      <a href="#s5"><span class="n">05</span>用例分析</a>
+      <a href="#s6"><span class="n">06</span>功能需求分析</a>
+    </div>
+    <div>
+      <a href="#s7"><span class="n">07</span>非功能需求分析</a>
+      <a href="#s8"><span class="n">08</span>可行性分析</a>
+      <a href="#s9"><span class="n">09</span>需求优先级（MoSCoW）</a>
+      <a href="#s10"><span class="n">10</span>风险分析</a>
+      <a href="#s11"><span class="n">11</span>需求追踪矩阵</a>
+      <a href="#s12"><span class="n">12</span>结论与建议</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 1. 项目背景 ══ -->
+<div class="sec" id="s1">
+  <div class="sec-hd"><span class="sec-num">01</span><h2>项目背景与目标分析</h2></div>
+
+  <h3>1.1 背景</h3>
+  <p>随着新零售浪潮推进，消费者购物习惯加速向线上线下融合转变。然而，国内大量中小型零售门店（便利店、社区超市、专卖店等）仍依赖传统手工收银或简易单机收银机，缺乏系统性的数字化管理工具。</p>
+  <p>这一现象导致门店在库存准确性、收银效率、经营数据分析等方面存在明显短板，严重制约了中小零售商的精细化运营能力和市场竞争力。</p>
+
+  <div class="callout callout-info">
+    <span class="ci">📊</span>
+    <div class="ct">
+      <strong>市场背景数据</strong>
+      据调研，超过 <b>70%</b> 的中小零售门店尚未部署专业 POS 系统；门店因库存误差导致的年均损耗率约为 <b>2%–5%</b>；手工记账错误率高达 <b>8%–12%</b>，严重影响经营决策质量。
+    </div>
+  </div>
+
+  <h3>1.2 项目定义</h3>
+  <p><strong>智慧零售交易系统</strong>是一套面向中小型零售门店的一体化数字化管理平台，集 POS 收银、商品管理、库存追踪、销售报表四大核心功能于一身，旨在以低成本、低门槛的方式实现门店运营的全面数字化升级。</p>
+
+  <h3>1.3 项目目标</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>目标维度</th><th>量化指标</th><th>达成方式</th></tr></thead>
+      <tbody>
+        <tr><td>收银效率</td><td>单笔收银时间缩短 60%（从平均 3 分钟 → 1.2 分钟）</td><td>条码扫描 + 自动计算 + 多支付方式</td></tr>
+        <tr><td>库存准确性</td><td>库存误差率 ≤ 0.5%（行业水平 2%–5%）</td><td>交易自动扣减 + 流水追踪 + 盘点功能</td></tr>
+        <tr><td>经营决策</td><td>管理者获取日报数据时间 &lt; 30 秒</td><td>实时仪表盘 + 多维报表</td></tr>
+        <tr><td>部署成本</td><td>系统初始部署成本 ≈ 0（纯软件，无需额外硬件）</td><td>SQLite 本地数据库 + 一键启动脚本</td></tr>
+        <tr><td>学习成本</td><td>新手收银员 &lt; 2 小时掌握 POS 操作</td><td>直觉式 UI + 中文界面</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>1.4 项目范围</h3>
+  <p><strong>纳入范围：</strong>POS 收银结算、商品档案管理、库存进出调整、销售数据报表、多支付方式支持。</p>
+  <p><strong>排除范围（v1.0）：</strong>会员积分系统、供应链采购对接、多门店联网管理、移动端 App、财务凭证出具。</p>
+</div>
+
+<!-- ══ 2. 痛点 ══ -->
+<div class="sec" id="s2">
+  <div class="sec-hd"><span class="sec-num">02</span><h2>现状调研与痛点分析</h2></div>
+
+  <h3>2.1 目标用户现状（AS-IS）</h3>
+  <div class="cmp">
+    <div class="cmp-card before">
+      <h4>现状问题（传统模式）</h4>
+      <ul>
+        <li>收银机无法联网，数据孤岛严重</li>
+        <li>库存依赖人工盘点，误差率高</li>
+        <li>日结报表靠手工整理，耗时 1–2 小时</li>
+        <li>无法追踪单品销售数据</li>
+        <li>折扣计算靠心算，易出错</li>
+        <li>出入库记录靠纸质台账，易丢失</li>
+      </ul>
+    </div>
+    <div class="cmp-card after">
+      <h4>目标状态（TO-BE）</h4>
+      <ul>
+        <li>实时同步库存，数据统一管理</li>
+        <li>交易自动扣减，库存实时准确</li>
+        <li>仪表盘 10 秒内获取经营快照</li>
+        <li>单品销售排行、利润率清晰可见</li>
+        <li>折扣自动计算，应付金额精准</li>
+        <li>全量流水记录，可回溯任意操作</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>2.2 核心痛点识别</h3>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pc-num">P1</div>
+      <div class="pc-title">收银效率低</div>
+      <div class="pc-desc">手动查价、计算找零耗时长，高峰期排队严重，顾客满意度下降</div>
+    </div>
+    <div class="pain-card">
+      <div class="pc-num">P2</div>
+      <div class="pc-title">库存黑盒</div>
+      <div class="pc-desc">无法实时知道商品库存，断货或积压问题频发，补货决策全靠经验</div>
+    </div>
+    <div class="pain-card">
+      <div class="pc-num">P3</div>
+      <div class="pc-title">数据缺失</div>
+      <div class="pc-desc">没有销售历史数据，无法分析热销商品、淡旺季规律，经营靠感觉</div>
+    </div>
+    <div class="pain-card">
+      <div class="pc-num">P4</div>
+      <div class="pc-title">利润模糊</div>
+      <div class="pc-desc">不清楚每个商品真实毛利率，低利润商品占用大量货架资源</div>
+    </div>
+    <div class="pain-card">
+      <div class="pc-num">P5</div>
+      <div class="pc-title">操作出错</div>
+      <div class="pc-desc">手工收银找错零、多收少收频发，日结金额对不上造成纠纷</div>
+    </div>
+    <div class="pain-card">
+      <div class="pc-num">P6</div>
+      <div class="pc-title">多支付混乱</div>
+      <div class="pc-desc">微信/支付宝/现金混收，无统一记录，对账困难，存在差漏风险</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 3. 利益相关方 ══ -->
+<div class="sec" id="s3">
+  <div class="sec-hd"><span class="sec-num">03</span><h2>利益相关方分析</h2></div>
+
+  <h3>3.1 利益相关方识别</h3>
+  <div class="sh-grid">
+    <div class="sh-card">
+      <div class="sh-avatar" style="background:#eef2ff">🏪</div>
+      <div class="sh-name">店长 / 管理员</div>
+      <div class="sh-role">主要决策者 · 高影响力</div>
+      <ul class="sh-needs">
+        <li>查看实时销售 KPI 和趋势</li>
+        <li>分析商品利润率调整定价</li>
+        <li>掌握库存状态防断货积压</li>
+        <li>管理员工权限和操作记录</li>
+      </ul>
+    </div>
+    <div class="sh-card">
+      <div class="sh-avatar" style="background:#f0fdf4">💳</div>
+      <div class="sh-name">收银员</div>
+      <div class="sh-role">主要使用者 · 高频操作</div>
+      <ul class="sh-needs">
+        <li>快速录入商品（扫码/搜索）</li>
+        <li>准确计算金额和找零</li>
+        <li>多支付方式一键切换</li>
+        <li>界面简单，操作失误少</li>
+      </ul>
+    </div>
+    <div class="sh-card">
+      <div class="sh-avatar" style="background:#fffbeb">📦</div>
+      <div class="sh-name">仓库管理员</div>
+      <div class="sh-role">库存管理者 · 中频操作</div>
+      <ul class="sh-needs">
+        <li>便捷记录进货入库操作</li>
+        <li>查看低库存预警及时补货</li>
+        <li>完成库存盘点并修正差异</li>
+        <li>追踪出入库完整历史</li>
+      </ul>
+    </div>
+    <div class="sh-card">
+      <div class="sh-avatar" style="background:#fef2f2">🛒</div>
+      <div class="sh-name">顾客（间接）</div>
+      <div class="sh-role">间接受益者 · 低影响力</div>
+      <ul class="sh-needs">
+        <li>更短的结账等待时间</li>
+        <li>清晰的购物明细展示</li>
+        <li>多种支付方式灵活选择</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>3.2 利益相关方需求优先级矩阵</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>利益相关方</th><th>影响力</th><th>关注度</th><th>核心关切</th><th>应对策略</th></tr></thead>
+      <tbody>
+        <tr><td>店长/管理员</td><td><span class="tag tp">高</span></td><td><span class="tag tp">高</span></td><td>数据准确性、决策支持</td><td>重点管理，深度参与需求确认</td></tr>
+        <tr><td>收银员</td><td><span class="tag ts">中</span></td><td><span class="tag tp">高</span></td><td>操作效率、减少出错</td><td>充分调研，以 UX 为核心设计 POS</td></tr>
+        <tr><td>仓库管理员</td><td><span class="tag ts">中</span></td><td><span class="tag tw2">中</span></td><td>库存准确、操作简便</td><td>持续沟通，关注库存模块易用性</td></tr>
+        <tr><td>顾客</td><td><span class="tag tg">低</span></td><td><span class="tag tg">低</span></td><td>快速结账体验</td><td>间接满足，通过提升收银效率实现</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ 4. 业务流程 ══ -->
+<div class="sec" id="s4">
+  <div class="sec-hd"><span class="sec-num">04</span><h2>业务流程分析</h2></div>
+
+  <h3>4.1 收银结算主流程（POS）</h3>
+  <div class="flow">
+    <span class="flow-step">顾客到收银台</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">扫码/搜索商品</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">加入购物车</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">调整数量</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">输入折扣（可选）</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">选择支付方式</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">确认结算</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">生成交易单</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step alt">自动扣减库存</span>
+  </div>
+
+  <h3>4.2 库存管理流程</h3>
+  <div class="flow">
+    <span class="flow-step">收到货品</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">登记入库（填数量+备注）</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">系统生成"in"流水</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">更新库存数量</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step alt">检查库存预警</span>
+  </div>
+  <div class="flow" style="margin-top:8px">
+    <span class="flow-step alt">定期盘点</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">录入实际盘点数</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">系统计算差值</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">生成"adjust"流水</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">修正库存数量</span>
+  </div>
+
+  <h3>4.3 商品上架流程</h3>
+  <div class="flow">
+    <span class="flow-step">确定商品信息</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">选择/创建分类</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">录入档案（名称/条码/价格/成本）</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">设置最低库存阈值</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">保存上架</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step alt">POS 可搜索使用</span>
+  </div>
+
+  <h3>4.4 流程瓶颈与改进点</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>流程节点</th><th>现有问题</th><th>系统改进方案</th><th>预期效果</th></tr></thead>
+      <tbody>
+        <tr><td>商品录入</td><td>手工查价，依赖记忆</td><td>条码索引快速匹配（&lt;200ms）</td><td>录入速度提升 5×</td></tr>
+        <tr><td>金额计算</td><td>心算容易出错</td><td>实时自动计算小计/合计/折扣</td><td>计算错误率降至 0</td></tr>
+        <tr><td>库存扣减</td><td>销售后手动记录，常遗忘</td><td>结算时原子性自动扣减并写流水</td><td>库存准确率 ≥ 99.5%</td></tr>
+        <tr><td>日结报表</td><td>人工汇总 1–2 小时</td><td>API 实时聚合，Dashboard 秒级呈现</td><td>报表生成 &lt; 10 秒</td></tr>
+        <tr><td>低库存发现</td><td>断货后才发现</td><td>库存 ≤ 阈值时主动预警高亮</td><td>断货事件减少 80%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ 5. 用例分析 ══ -->
+<div class="sec" id="s5">
+  <div class="sec-hd"><span class="sec-num">05</span><h2>用例分析</h2></div>
+
+  <h3>5.1 用例清单</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>用例编号</th><th>用例名称</th><th>主要参与者</th><th>优先级</th></tr></thead>
+      <tbody>
+        <tr><td>UC-01</td><td>POS 收银结算</td><td>收银员</td><td><span class="tag td">核心</span></td></tr>
+        <tr><td>UC-02</td><td>商品条码检索</td><td>收银员</td><td><span class="tag td">核心</span></td></tr>
+        <tr><td>UC-03</td><td>库存入库登记</td><td>仓库管理员</td><td><span class="tag td">核心</span></td></tr>
+        <tr><td>UC-04</td><td>低库存预警查看</td><td>仓库管理员、店长</td><td><span class="tag td">核心</span></td></tr>
+        <tr><td>UC-05</td><td>查看销售仪表盘</td><td>店长</td><td><span class="tag td">核心</span></td></tr>
+        <tr><td>UC-06</td><td>新增商品档案</td><td>店长、仓库管理员</td><td><span class="tag td">核心</span></td></tr>
+        <tr><td>UC-07</td><td>库存盘点调整</td><td>仓库管理员</td><td><span class="tag tw2">重要</span></td></tr>
+        <tr><td>UC-08</td><td>查看销售报表</td><td>店长</td><td><span class="tag tw2">重要</span></td></tr>
+        <tr><td>UC-09</td><td>查询交易历史</td><td>店长、收银员</td><td><span class="tag tw2">重要</span></td></tr>
+        <tr><td>UC-10</td><td>利润分析查看</td><td>店长</td><td><span class="tag tw2">重要</span></td></tr>
+        <tr><td>UC-11</td><td>修改商品信息</td><td>店长</td><td><span class="tag tw2">重要</span></td></tr>
+        <tr><td>UC-12</td><td>停用下架商品</td><td>店长</td><td><span class="tag tg">普通</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5.2 核心用例详述</h3>
+
+  <div class="uc-block">
+    <div class="uc-head"><span class="uc-id">UC-01</span>POS 收银结算</div>
+    <div class="uc-body">
+      <div class="uc-label">参与者</div><div class="uc-val">收银员（主）、系统（次）</div>
+      <div class="uc-label">前置条件</div><div class="uc-val">商品已录入系统且 is_active=true；购物车不为空</div>
+      <div class="uc-label">主成功场景</div><div class="uc-val">
+        1. 收银员通过条码或名称搜索商品，点击加入购物车<br>
+        2. 系统实时计算小计和合计，收银员可调整数量或删除商品<br>
+        3. 收银员可选填折扣金额，系统自动计算应付金额<br>
+        4. 收银员选择支付方式（现金/微信/支付宝/银行卡）并录入姓名<br>
+        5. 提交结算，系统原子性写入交易记录 + 明细 + 库存扣减流水<br>
+        6. 系统返回成功，展示交易单号，购物车自动清空
+      </div>
+      <div class="uc-label">扩展场景</div><div class="uc-val">
+        3a. 折扣额 &gt; 合计：系统提示折扣不合法，阻止提交<br>
+        5a. 某商品库存不足（结算后 ≤ min_stock）：系统弹窗预警，但不阻止结算<br>
+        5b. 网络/数据库异常：事务回滚，库存不扣减，提示收银员重试
+      </div>
+      <div class="uc-label">后置条件</div><div class="uc-val">交易记录已持久化；相关商品库存已扣减；流水日志已生成</div>
+    </div>
+  </div>
+
+  <div class="uc-block" style="margin-top:14px">
+    <div class="uc-head"><span class="uc-id">UC-03</span>库存入库登记</div>
+    <div class="uc-body">
+      <div class="uc-label">参与者</div><div class="uc-val">仓库管理员（主）</div>
+      <div class="uc-label">前置条件</div><div class="uc-val">商品档案已存在；有实际货品到库</div>
+      <div class="uc-label">主成功场景</div><div class="uc-val">
+        1. 仓库管理员在库存页面找到目标商品<br>
+        2. 点击"入库"，填写入库数量（必填）和备注（可选）<br>
+        3. 系统在 stock_movements 写入 type="in" 的流水记录<br>
+        4. 系统将商品 stock_quantity 增加相应数量<br>
+        5. 界面刷新展示最新库存量
+      </div>
+      <div class="uc-label">扩展场景</div><div class="uc-val">2a. 入库数量 ≤ 0：前端验证拒绝提交，提示"数量须大于0"</div>
+      <div class="uc-label">后置条件</div><div class="uc-val">商品库存数量已增加；入库流水记录已持久化</div>
+    </div>
+  </div>
+
+  <div class="uc-block" style="margin-top:14px">
+    <div class="uc-head"><span class="uc-id">UC-05</span>查看销售仪表盘</div>
+    <div class="uc-body">
+      <div class="uc-label">参与者</div><div class="uc-val">店长（主）</div>
+      <div class="uc-label">前置条件</div><div class="uc-val">系统已有销售数据</div>
+      <div class="uc-label">主成功场景</div><div class="uc-val">
+        1. 店长进入仪表盘页面，系统自动调用 GET /reports/dashboard<br>
+        2. 展示今日销售额、当月销售额、今日订单数、商品总数、库存价值、低库存商品数<br>
+        3. 系统调用 GET /reports/sales-trend 渲染近 7 天销售趋势折线图<br>
+        4. 系统调用 GET /reports/top-products 渲染热销商品柱状图<br>
+        5. 店长可切换趋势图时间区间（7/14/30/90 天）
+      </div>
+      <div class="uc-label">后置条件</div><div class="uc-val">无数据变更（只读操作）</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 6. 功能需求分析 ══ -->
+<div class="sec" id="s6">
+  <div class="sec-hd"><span class="sec-num">06</span><h2>功能需求分析</h2></div>
+
+  <h3>6.1 功能模块划分</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>模块</th><th>核心职责</th><th>对应痛点</th><th>涉及角色</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>仪表盘</strong></td>
+          <td>汇总今日/当月经营 KPI，趋势与排行图表</td>
+          <td>P3 数据缺失、P4 利润模糊</td>
+          <td>店长</td>
+        </tr>
+        <tr>
+          <td><strong>POS 收银</strong></td>
+          <td>商品检索、购物车、多支付结算、自动库存扣减</td>
+          <td>P1 效率低、P5 操作出错、P6 多支付混乱</td>
+          <td>收银员</td>
+        </tr>
+        <tr>
+          <td><strong>商品管理</strong></td>
+          <td>商品 CRUD、分类管理、条码维护</td>
+          <td>P1 录入慢（无档案体系）</td>
+          <td>店长、仓库</td>
+        </tr>
+        <tr>
+          <td><strong>库存管理</strong></td>
+          <td>库存总览、入库/调整、流水记录、低库存预警</td>
+          <td>P2 库存黑盒</td>
+          <td>仓库、店长</td>
+        </tr>
+        <tr>
+          <td><strong>交易记录</strong></td>
+          <td>历史交易查询、明细展示、今日汇总</td>
+          <td>P5 操作出错（追责）、P6 对账</td>
+          <td>店长、收银员</td>
+        </tr>
+        <tr>
+          <td><strong>报表分析</strong></td>
+          <td>趋势、热销、品类占比、利润分析</td>
+          <td>P3 数据缺失、P4 利润模糊</td>
+          <td>店长</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.2 关键功能需求详述</h3>
+
+  <h4>FR-01：条码检索（支撑 POS 核心体验）</h4>
+  <div class="callout callout-info">
+    <span class="ci">🔍</span>
+    <div class="ct">
+      <strong>需求描述</strong>
+      系统须在 200ms 内完成条码精确匹配（基于唯一索引）或名称模糊匹配（LIKE 查询）。POS 界面应支持键盘快速录入条码，减少鼠标依赖，满足收银员高频操作习惯。
+    </div>
+  </div>
+
+  <h4>FR-02：原子性事务结算（数据一致性核心）</h4>
+  <div class="callout callout-warn">
+    <span class="ci">⚡</span>
+    <div class="ct">
+      <strong>需求描述</strong>
+      交易提交须在同一数据库事务中完成：写入 transactions 主记录 → 写入 transaction_items 明细 → 对每个商品写入 stock_movements（out）流水 → 更新 products.stock_quantity。任何一步失败须全部回滚，确保交易记录与库存数量始终一致。
+    </div>
+  </div>
+
+  <h4>FR-03：软删除与历史数据保护</h4>
+  <div class="callout callout-success">
+    <span class="ci">🛡️</span>
+    <div class="ct">
+      <strong>需求描述</strong>
+      商品停用时仅将 is_active 置为 false，禁止物理删除。transaction_items.product_name 须在写入时快照商品名称，防止商品停用后历史记录中商品名丢失（孤儿数据问题）。
+    </div>
+  </div>
+
+  <h4>FR-04：库存预警主动通知</h4>
+  <p>当 stock_quantity ≤ min_stock 时，系统须在以下两处触发视觉提醒：</p>
+  <ul>
+    <li>库存列表页：对应行高亮 + 标注"低库存"标签</li>
+    <li>POS 结算完成后：若有商品库存降至阈值以下，弹窗列出预警商品名称</li>
+  </ul>
+</div>
+
+<!-- ══ 7. 非功能需求分析 ══ -->
+<div class="sec" id="s7">
+  <div class="sec-hd"><span class="sec-num">07</span><h2>非功能需求分析</h2></div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>类别</th><th>具体需求</th><th>指标/约束</th><th>验证方法</th></tr></thead>
+      <tbody>
+        <tr>
+          <td rowspan="3"><strong>性能</strong></td>
+          <td>POS 商品搜索响应</td><td>&lt; 200ms（含数据库查询）</td><td>接口压测</td>
+        </tr>
+        <tr>
+          <td>交易提交（写库+库存扣减）</td><td>&lt; 500ms</td><td>端到端计时</td>
+        </tr>
+        <tr>
+          <td>30天报表聚合查询</td><td>&lt; 1s</td><td>慢查询日志</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>可靠性</strong></td>
+          <td>结算事务原子性</td><td>成功率 100%（失败须回滚）</td><td>故障注入测试</td>
+        </tr>
+        <tr>
+          <td>库存数量准确性</td><td>误差率 ≤ 0.1%</td><td>对比流水累计值与当前库存</td>
+        </tr>
+        <tr>
+          <td>系统可用性</td><td>本地部署 ≥ 99%（每月宕机 &lt; 7min）</td><td>运行监控</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>安全性</strong></td>
+          <td>数据完整性</td><td>唯一约束、外键约束、Pydantic 输入验证</td><td>边界值测试</td>
+        </tr>
+        <tr>
+          <td>操作可追溯</td><td>所有库存变动须记录流水（不可删除）</td><td>审计日志审查</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>可用性</strong></td>
+          <td>浏览器兼容</td><td>Chrome ≥ 90、Edge ≥ 90</td><td>多浏览器测试</td>
+        </tr>
+        <tr>
+          <td>屏幕适配</td><td>1280px 及以上分辨率正常显示</td><td>可视化检查</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>可维护性</strong></td>
+          <td>API 文档自动生成</td><td>所有接口在 /docs 可查阅和测试</td><td>文档覆盖率</td>
+        </tr>
+        <tr>
+          <td>数据库可迁移</td><td>SQLite → PostgreSQL 须能平滑切换（仅改 DATABASE_URL）</td><td>切换测试</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ 8. 可行性分析 ══ -->
+<div class="sec" id="s8">
+  <div class="sec-hd"><span class="sec-num">08</span><h2>可行性分析</h2></div>
+
+  <div class="feas-grid">
+    <div class="feas-card">
+      <div class="feas-score" style="color:var(--success)">95</div>
+      <div class="feas-label">技术可行性</div>
+      <div class="feas-bar"><div class="feas-fill" style="width:95%;background:var(--success)"></div></div>
+      <div class="feas-desc">FastAPI + React 均为成熟生态；SQLite 零配置；技术栈全部开源</div>
+    </div>
+    <div class="feas-card">
+      <div class="feas-score" style="color:var(--success)">98</div>
+      <div class="feas-label">经济可行性</div>
+      <div class="feas-bar"><div class="feas-fill" style="width:98%;background:var(--success)"></div></div>
+      <div class="feas-desc">纯软件方案，无硬件采购；开源依赖，无许可费用；现有 PC 即可运行</div>
+    </div>
+    <div class="feas-card">
+      <div class="feas-score" style="color:var(--success)">90</div>
+      <div class="feas-label">操作可行性</div>
+      <div class="feas-bar"><div class="feas-fill" style="width:90%;background:var(--success)"></div></div>
+      <div class="feas-desc">中文界面、卡片式 UI；一键安装脚本；收银员 2 小时可上手</div>
+    </div>
+    <div class="feas-card">
+      <div class="feas-score" style="color:var(--warning)">80</div>
+      <div class="feas-label">时间可行性</div>
+      <div class="feas-bar"><div class="feas-fill" style="width:80%;background:var(--warning)"></div></div>
+      <div class="feas-desc">5 周开发计划，需前后端协同；核心功能可在 3 周内完成 MVP</div>
+    </div>
+  </div>
+
+  <h3>技术方案选型分析</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>选型维度</th><th>选定方案</th><th>备选方案</th><th>选定理由</th></tr></thead>
+      <tbody>
+        <tr><td>后端框架</td><td>FastAPI</td><td>Django REST / Flask</td><td>自动 OpenAPI 文档；原生 async；Pydantic 一体化验证</td></tr>
+        <tr><td>数据库</td><td>SQLite</td><td>PostgreSQL / MySQL</td><td>零安装配置；文件级备份；可无缝迁移到生产级 DB</td></tr>
+        <tr><td>前端框架</td><td>React + Vite</td><td>Vue3 / Angular</td><td>组件生态丰富；Vite 构建极快；团队熟悉度高</td></tr>
+        <tr><td>图表库</td><td>Recharts</td><td>ECharts / Chart.js</td><td>与 React 原生集成；声明式 API；SVG 渲染</td></tr>
+        <tr><td>ORM</td><td>SQLAlchemy 2.0</td><td>Tortoise ORM</td><td>成熟稳定；声明式模型；支持多种数据库</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ 9. MoSCoW ══ -->
+<div class="sec" id="s9">
+  <div class="sec-hd"><span class="sec-num">09</span><h2>需求优先级（MoSCoW 分析）</h2></div>
+
+  <p>采用 MoSCoW 方法对所有功能需求进行优先级划分，确保核心价值在 MVP 阶段交付。</p>
+  <div class="matrix">
+    <div class="matrix-cell mc-must">
+      <h4>Must Have — 必须实现（MVP）</h4>
+      <ul>
+        <li>POS 商品搜索（条码/名称）</li>
+        <li>购物车增删改</li>
+        <li>金额自动计算（含折扣）</li>
+        <li>4种支付方式选择</li>
+        <li>交易提交（原子事务）</li>
+        <li>交易后自动扣减库存</li>
+        <li>商品 CRUD（含分类）</li>
+        <li>库存入库登记</li>
+        <li>低库存预警</li>
+        <li>今日销售仪表盘 KPI</li>
+      </ul>
+    </div>
+    <div class="matrix-cell mc-should">
+      <h4>Should Have — 应该实现</h4>
+      <ul>
+        <li>销售趋势折线图（7/30/90天）</li>
+        <li>热销商品排行榜</li>
+        <li>库存盘点调整功能</li>
+        <li>交易历史列表（分页）</li>
+        <li>交易明细查看</li>
+        <li>库存流水历史</li>
+        <li>商品软删除（停用）</li>
+        <li>当月销售 KPI</li>
+        <li>品类销售占比饼图</li>
+      </ul>
+    </div>
+    <div class="matrix-cell mc-could">
+      <h4>Could Have — 可以实现</h4>
+      <ul>
+        <li>利润率分析报表</li>
+        <li>库存价值统计</li>
+        <li>收银员业绩追踪</li>
+        <li>示例数据一键生成</li>
+        <li>交易备注字段</li>
+        <li>商品描述字段</li>
+      </ul>
+    </div>
+    <div class="matrix-cell mc-wont">
+      <h4>Won't Have — v1.0 不实现</h4>
+      <ul>
+        <li>会员积分与储值系统</li>
+        <li>多门店联网管理</li>
+        <li>供应链/采购对接</li>
+        <li>移动端 App</li>
+        <li>财务凭证与发票</li>
+        <li>用户登录与权限管理</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 10. 风险 ══ -->
+<div class="sec" id="s10">
+  <div class="sec-hd"><span class="sec-num">10</span><h2>风险分析</h2></div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>风险编号</th><th>风险描述</th><th>可能性</th><th>影响度</th><th>风险等级</th><th>应对策略</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>R-01</td>
+          <td>SQLite 并发写入瓶颈（多收银台同时结算）</td>
+          <td>中</td><td>高</td>
+          <td class="risk-row-h">高</td>
+          <td>启用 WAL 模式；或在多台需求出现时迁移至 PostgreSQL</td>
+        </tr>
+        <tr>
+          <td>R-02</td>
+          <td>数据库文件损坏（单点故障）</td>
+          <td>低</td><td>极高</td>
+          <td class="risk-row-h">高</td>
+          <td>定期自动备份 retail.db；提供数据导出功能（v1.1 规划）</td>
+        </tr>
+        <tr>
+          <td>R-03</td>
+          <td>条码重复导致商品冲突</td>
+          <td>中</td><td>中</td>
+          <td class="risk-row-m">中</td>
+          <td>数据库唯一约束 + 前端录入时实时重复检测</td>
+        </tr>
+        <tr>
+          <td>R-04</td>
+          <td>收银员误操作（错误结算难以撤销）</td>
+          <td>高</td><td>中</td>
+          <td class="risk-row-m">中</td>
+          <td>v1.0 提供交易备注；v1.1 规划交易退款/撤单功能</td>
+        </tr>
+        <tr>
+          <td>R-05</td>
+          <td>库存数据与实物不符（盘点差异大）</td>
+          <td>中</td><td>中</td>
+          <td class="risk-row-m">中</td>
+          <td>提供盘点调整功能；流水记录便于追踪差异来源</td>
+        </tr>
+        <tr>
+          <td>R-06</td>
+          <td>Windows 系统更新导致端口冲突</td>
+          <td>低</td><td>低</td>
+          <td class="risk-row-l">低</td>
+          <td>文档说明端口配置方法；提供端口修改参数</td>
+        </tr>
+        <tr>
+          <td>R-07</td>
+          <td>前后端版本不兼容（独立升级）</td>
+          <td>低</td><td>中</td>
+          <td class="risk-row-l">低</td>
+          <td>API 版本控制（/api/v1）；变更时同步更新前后端</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-danger">
+    <span class="ci">⚠️</span>
+    <div class="ct">
+      <strong>最高优先级风险（R-01、R-02）</strong>
+      若门店存在多台收银机同时使用的场景，须在部署前评估迁移至 PostgreSQL 的必要性。同时，必须建立数据库文件的定期备份机制（建议每日自动备份至外部存储），以防止单点数据丢失。
+    </div>
+  </div>
+</div>
+
+<!-- ══ 11. 需求追踪矩阵 ══ -->
+<div class="sec" id="s11">
+  <div class="sec-hd"><span class="sec-num">11</span><h2>需求追踪矩阵</h2></div>
+  <p>建立痛点 → 用例 → 功能模块 → API 接口的完整追踪链路，确保每个痛点都有对应的技术实现。</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>业务痛点</th><th>对应用例</th><th>功能模块</th><th>API 接口</th><th>优先级</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>P1 收银效率低</td>
+          <td><span class="trace-tag">UC-01</span><span class="trace-tag">UC-02</span></td>
+          <td>POS 收银</td>
+          <td><span class="trace-tag">POST /transactions</span><span class="trace-tag">GET /products</span></td>
+          <td><span class="tag td">核心</span></td>
+        </tr>
+        <tr>
+          <td>P2 库存黑盒</td>
+          <td><span class="trace-tag">UC-03</span><span class="trace-tag">UC-04</span><span class="trace-tag">UC-07</span></td>
+          <td>库存管理</td>
+          <td><span class="trace-tag">GET /inventory</span><span class="trace-tag">POST /inventory/adjust</span><span class="trace-tag">GET /inventory/alerts</span></td>
+          <td><span class="tag td">核心</span></td>
+        </tr>
+        <tr>
+          <td>P3 数据缺失</td>
+          <td><span class="trace-tag">UC-05</span><span class="trace-tag">UC-08</span></td>
+          <td>仪表盘、报表</td>
+          <td><span class="trace-tag">GET /reports/dashboard</span><span class="trace-tag">GET /reports/sales-trend</span><span class="trace-tag">GET /reports/top-products</span></td>
+          <td><span class="tag td">核心</span></td>
+        </tr>
+        <tr>
+          <td>P4 利润模糊</td>
+          <td><span class="trace-tag">UC-10</span></td>
+          <td>报表分析</td>
+          <td><span class="trace-tag">GET /reports/profit</span><span class="trace-tag">GET /reports/category-breakdown</span></td>
+          <td><span class="tag tw2">重要</span></td>
+        </tr>
+        <tr>
+          <td>P5 操作出错</td>
+          <td><span class="trace-tag">UC-01</span><span class="trace-tag">UC-09</span></td>
+          <td>POS 收银、交易记录</td>
+          <td><span class="trace-tag">POST /transactions</span><span class="trace-tag">GET /transactions/{id}</span></td>
+          <td><span class="tag td">核心</span></td>
+        </tr>
+        <tr>
+          <td>P6 多支付混乱</td>
+          <td><span class="trace-tag">UC-01</span></td>
+          <td>POS 收银</td>
+          <td><span class="trace-tag">POST /transactions</span>（payment_method 字段）</td>
+          <td><span class="tag td">核心</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ 12. 结论 ══ -->
+<div class="sec" id="s12">
+  <div class="sec-hd"><span class="sec-num">12</span><h2>结论与建议</h2></div>
+
+  <h3>12.1 需求分析结论</h3>
+  <p>通过对智慧零售交易系统的全面需求分析，确认系统在技术、经济、操作三个维度均具备高度可行性。系统的 6 个功能模块、17 个 API 接口与 5 张数据库表设计能够有效覆盖目标用户的核心业务场景，解决传统零售门店的 6 大主要痛点。</p>
+
+  <h3>12.2 实施建议</h3>
+  <ul style="padding-left:20px;font-size:14px">
+    <li style="margin:8px 0"><strong>分阶段交付：</strong>建议以 POS 收银 + 库存管理为 MVP 核心，第 3 周完成首次可用版本，第 5 周完成完整版本，降低交付风险。</li>
+    <li style="margin:8px 0"><strong>提前规划备份：</strong>在部署前即建立 SQLite 自动备份机制（如每日定时复制 retail.db），将 R-02 风险降至最低。</li>
+    <li style="margin:8px 0"><strong>多台收银机评估：</strong>若门店计划使用 2 台以上收银机，建议在项目启动时即决策是否升级为 PostgreSQL，避免后期迁移成本。</li>
+    <li style="margin:8px 0"><strong>收银员培训：</strong>上线前安排不少于 2 小时的系统操作培训，重点覆盖 POS 流程和常见异常处理。</li>
+    <li style="margin:8px 0"><strong>v1.1 规划：</strong>建议在 v1.0 稳定运行 1 个月后，启动交易退款/撤单、数据导出 Excel、用户登录权限等功能的需求评估。</li>
+  </ul>
+
+  <h3>12.3 开发实施计划</h3>
+  <ul class="tl">
+    <li>
+      <span class="ph">第一阶段：基础架构搭建</span><span class="dur">第 1 周</span>
+      <p>FastAPI 框架初始化；SQLAlchemy 模型定义；5 张核心表创建；React + Vite 脚手架；前后端 API 连通验证；CORS 配置。</p>
+    </li>
+    <li>
+      <span class="ph">第二阶段：核心功能开发</span><span class="dur">第 2–3 周</span>
+      <p>商品管理 CRUD + 分类；POS 完整收银流程（搜索→购物车→结算→扣库存）；库存管理（入库/调整/流水）；交易记录查询；低库存预警联动。</p>
+    </li>
+    <li>
+      <span class="ph">第三阶段：报表与优化</span><span class="dur">第 4 周</span>
+      <p>仪表盘 KPI 卡片；销售趋势/热销/品类/利润四大报表；图表组件集成（Recharts）；性能优化；UI 细节打磨。</p>
+    </li>
+    <li>
+      <span class="ph">第四阶段：测试与部署</span><span class="dur">第 5 周</span>
+      <p>功能完整性测试；边界值与异常场景验证；示例数据生成脚本；一键安装/启动脚本；用户操作手册；生产验收。</p>
+    </li>
+  </ul>
+
+  <div class="callout callout-success">
+    <span class="ci">✅</span>
+    <div class="ct">
+      <strong>综合评估：推荐立项实施</strong>
+      本项目技术方案成熟、实现成本低、用户价值清晰，MoSCoW 核心需求可在 3 周内完成 MVP 交付。建议按照上述四阶段计划推进，优先交付 POS 收银与库存管理两大核心模块，快速验证业务价值后再逐步完善报表分析功能。
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;color:var(--gray-400);font-size:12px;margin-top:12px;padding-bottom:20px">
+  智慧零售交易系统 需求分析报告 v1.0 &nbsp;·&nbsp; 文档编号 SRS-RA-001 &nbsp;·&nbsp; 2026-06-05 &nbsp;·&nbsp; Generated by Claude Code
+</p>
+
+</div>
+</body>
+</html>

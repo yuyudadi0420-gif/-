@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智慧零售交易系统 — 需求文档</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --primary-dark: #3730a3;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-700: #374151;
+      --gray-900: #111827;
+      --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      color: var(--gray-700);
+      background: var(--gray-50);
+      line-height: 1.7;
+    }
+
+    /* ── Cover ── */
+    .cover {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 80px 40px 60px;
+    }
+    .cover .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+    .cover h1 {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .cover .subtitle {
+      font-size: 18px;
+      opacity: .85;
+      margin-bottom: 32px;
+    }
+    .cover .meta-grid {
+      display: inline-grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 24px 48px;
+      background: rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 20px 40px;
+      font-size: 14px;
+    }
+    .cover .meta-grid dt { opacity: .7; margin-bottom: 2px; }
+    .cover .meta-grid dd { font-weight: 600; }
+
+    /* ── Layout ── */
+    .page { max-width: 1100px; margin: 0 auto; padding: 40px 32px 80px; }
+
+    /* ── TOC ── */
+    .toc {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 32px;
+      margin-bottom: 40px;
+    }
+    .toc h2 { font-size: 18px; color: var(--primary); margin-bottom: 16px; border-bottom: 2px solid var(--primary); padding-bottom: 8px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin: 6px 0; }
+    .toc a { color: var(--gray-700); text-decoration: none; }
+    .toc a:hover { color: var(--primary); text-decoration: underline; }
+    .toc ol ol { margin-top: 4px; }
+    .toc ol ol li { font-size: 14px; color: var(--gray-500); }
+
+    /* ── Section ── */
+    .section {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 40px;
+      margin-bottom: 32px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--gray-100);
+    }
+    .section-num {
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 10px;
+      flex-shrink: 0;
+    }
+    .section h2 { font-size: 22px; color: var(--gray-900); }
+    .section h3 { font-size: 17px; color: var(--primary-dark); margin: 24px 0 10px; }
+    .section h4 { font-size: 15px; color: var(--gray-700); margin: 16px 0 8px; font-weight: 600; }
+    .section p { margin-bottom: 10px; }
+
+    /* ── Stats row ── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .stat-card .num { font-size: 28px; font-weight: 700; color: var(--primary); }
+    .stat-card .label { font-size: 13px; color: var(--gray-500); margin-top: 4px; }
+
+    /* ── Table ── */
+    .table-wrap { overflow-x: auto; margin: 12px 0 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+    }
+    th:first-child { border-radius: 6px 0 0 0; }
+    th:last-child  { border-radius: 0 6px 0 0; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--gray-100); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--gray-50); }
+    tr:hover td { background: #eef2ff; }
+
+    /* ── Tags / Badges ── */
+    .tag {
+      display: inline-block;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 2px;
+    }
+    .tag-primary { background: #eef2ff; color: var(--primary); }
+    .tag-success { background: #f0fdf4; color: var(--success); }
+    .tag-warning { background: #fffbeb; color: var(--warning); }
+    .tag-danger  { background: #fef2f2; color: var(--danger); }
+    .tag-gray    { background: var(--gray-100); color: var(--gray-700); }
+
+    /* ── Feature cards ── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .feature-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      background: var(--gray-50);
+    }
+    .feature-card .fc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .feature-card .icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .feature-card .fc-title { font-weight: 700; color: var(--gray-900); font-size: 15px; }
+    .feature-card ul { padding-left: 18px; font-size: 14px; color: var(--gray-700); }
+    .feature-card li { margin: 4px 0; }
+
+    /* ── API endpoint block ── */
+    .endpoint {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--gray-200);
+      margin: 6px 0;
+      font-size: 14px;
+      background: var(--gray-50);
+      border-radius: 0 4px 4px 0;
+    }
+    .method {
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 4px;
+      padding: 2px 7px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .m-get    { background: #dbeafe; color: #1d4ed8; }
+    .m-post   { background: #dcfce7; color: #15803d; }
+    .m-put    { background: #fef9c3; color: #a16207; }
+    .m-delete { background: #fee2e2; color: #b91c1c; }
+    .endpoint .path { font-family: monospace; color: var(--primary-dark); }
+    .endpoint .desc { color: var(--gray-500); margin-left: auto; font-size: 13px; }
+
+    /* ── Timeline ── */
+    .timeline { list-style: none; position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--gray-200);
+    }
+    .timeline li {
+      position: relative;
+      padding: 0 0 20px 16px;
+    }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -22px; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary-light);
+    }
+    .timeline .phase { font-weight: 700; color: var(--primary); }
+    .timeline .period { font-size: 13px; color: var(--gray-500); margin-left: 8px; }
+    .timeline p { font-size: 14px; margin-top: 4px; }
+
+    /* ── ER diagram ── */
+    .er-box {
+      display: inline-block;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      min-width: 180px;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .er-title {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 5px 10px;
+      font-weight: 700;
+    }
+    .er-body { padding: 8px 12px; }
+    .er-body div { padding: 2px 0; border-bottom: 1px solid var(--gray-100); }
+    .er-body div:last-child { border-bottom: none; }
+    .pk { color: var(--warning); font-weight: 700; }
+    .fk { color: var(--success); }
+    .er-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: flex-start;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    /* ── NFR cards ── */
+    .nfr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .nfr-card {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border-left: 4px solid var(--primary);
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-200);
+      border-right: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .nfr-card h4 { color: var(--primary-dark); margin: 0 0 8px; }
+    .nfr-card ul { padding-left: 16px; font-size: 14px; }
+    .nfr-card li { margin: 4px 0; }
+
+    /* ── Tech stack ── */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .stack-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .stack-card .sh { background: var(--primary); color: #fff; padding: 8px 16px; font-weight: 700; font-size: 14px; }
+    .stack-card ul { padding: 12px 16px 12px 28px; font-size: 14px; }
+    .stack-card li { margin: 4px 0; }
+
+    /* ── Glossary ── */
+    .glossary dt { font-weight: 700; color: var(--primary-dark); margin-top: 12px; }
+    .glossary dd { margin-left: 20px; font-size: 14px; color: var(--gray-600); }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; }
+      .section { box-shadow: none; border: 1px solid var(--gray-200); page-break-inside: avoid; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 640px) {
+      .cover h1 { font-size: 28px; }
+      .cover .meta-grid { grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+      .section { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ COVER ═══════════════════════════ -->
+<div class="cover">
+  <div class="badge">SOFTWARE REQUIREMENTS SPECIFICATION</div>
+  <h1>智慧零售交易系统</h1>
+  <p class="subtitle">Smart Retail Trading System &nbsp;·&nbsp; 需求规格说明书</p>
+  <div class="meta-grid">
+    <div><dt>版本</dt><dd>v1.0.0</dd></div>
+    <div><dt>日期</dt><dd>2026-06-05</dd></div>
+    <div><dt>状态</dt><dd>正式发布</dd></div>
+    <div><dt>技术架构</dt><dd>FastAPI + React</dd></div>
+    <div><dt>数据库</dt><dd>SQLite (可扩展)</dd></div>
+    <div><dt>部署环境</dt><dd>Windows 本地 / 服务器</dd></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- ═══ TOC ═══ -->
+  <div class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#s1">项目概述</a></li>
+      <li><a href="#s2">系统全局统计</a></li>
+      <li><a href="#s3">利益相关方与用户角色</a></li>
+      <li><a href="#s4">功能需求</a>
+        <ol>
+          <li><a href="#s4-1">仪表盘 Dashboard</a></li>
+          <li><a href="#s4-2">POS 收银系统</a></li>
+          <li><a href="#s4-3">商品管理</a></li>
+          <li><a href="#s4-4">库存管理</a></li>
+          <li><a href="#s4-5">交易记录</a></li>
+          <li><a href="#s4-6">报表与分析</a></li>
+        </ol>
+      </li>
+      <li><a href="#s5">数据库设计</a></li>
+      <li><a href="#s6">API 接口规格</a></li>
+      <li><a href="#s7">非功能性需求</a></li>
+      <li><a href="#s8">技术栈规格</a></li>
+      <li><a href="#s9">UI/UX 设计规范</a></li>
+      <li><a href="#s10">部署与运行环境</a></li>
+      <li><a href="#s11">项目实施计划</a></li>
+      <li><a href="#s12">术语表</a></li>
+    </ol>
+  </div>
+
+  <!-- ═══ 1. 项目概述 ═══ -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>项目概述</h2>
+    </div>
+
+    <h3>1.1 项目背景</h3>
+    <p>随着零售行业数字化转型加速，中小型零售门店迫切需要一套低成本、易操作的信息化系统，以替代传统手工记账和简易收银机，实现商品、库存、交易与利润数据的统一管理与分析。</p>
+    <p><strong>智慧零售交易系统</strong>是一套面向便利店、超市及零售门店的综合性 POS（销售终端）与进销存管理解决方案。系统通过条码扫描、自动库存扣减、多维数据报表等手段，帮助零售运营者提升收银效率、库存准确性和经营决策能力。</p>
+
+    <h3>1.2 项目目标</h3>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="icon" style="background:#eef2ff">💳</div>
+          <div class="fc-title">数字化收银</div>
+        </div>
+        <ul>
+          <li>替代手工收银，降低出错率</li>
+          <li>条码扫描快速录入商品</li>
+          <li>支持微信/支付宝/现金/银行卡</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="icon" style="background:#f0fdf4">📦</div>
+          <div class="fc-title">实时库存追踪</div>
+        </div>
+        <ul>
+          <li>收银时自动扣减库存</li>
+          <li>低库存预警提醒</li>
+          <li>完整出入库流水记录</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="icon" style="background:#fffbeb">📊</div>
+          <div class="fc-title">数据驱动决策</div>
+        </div>
+        <ul>
+          <li>日/月销售趋势图表</li>
+          <li>商品销售排行榜</li>
+          <li>品类销售占比分析</li>
+          <li>利润率核算</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="icon" style="background:#fef2f2">⚡</div>
+          <div class="fc-title">高效运营管理</div>
+        </div>
+        <ul>
+          <li>零配置本地部署</li>
+          <li>一键启动双服务器</li>
+          <li>离线可用，无需互联网</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>1.3 适用范围</h3>
+    <p>本文档适用于智慧零售交易系统的 <strong>v1.0.0</strong> 版本，涵盖系统功能需求、数据库设计、API 规格、非功能需求及实施计划，供开发团队、测试团队及项目管理人员参考使用。</p>
+  </div>
+
+  <!-- ═══ 2. 统计 ═══ -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>系统全局统计</h2>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card"><div class="num">6</div><div class="label">功能模块</div></div>
+      <div class="stat-card"><div class="num">5</div><div class="label">数据库表</div></div>
+      <div class="stat-card"><div class="num">17</div><div class="label">API 接口</div></div>
+      <div class="stat-card"><div class="num">4</div><div class="label">支付方式</div></div>
+      <div class="stat-card"><div class="num">3</div><div class="label">用户角色</div></div>
+      <div class="stat-card"><div class="num">5</div><div class="label">图表类型</div></div>
+    </div>
+  </div>
+
+  <!-- ═══ 3. 用户角色 ═══ -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>利益相关方与用户角色</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>角色</th>
+            <th>主要职责</th>
+            <th>可访问模块</th>
+            <th>核心操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-primary">管理员 / 店长</span></td>
+            <td>全局管理、数据分析、人员配置</td>
+            <td>所有模块</td>
+            <td>查看报表、管理商品分类、导出数据</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-success">收银员</span></td>
+            <td>日常收银结算</td>
+            <td>POS 收银、交易记录</td>
+            <td>扫码录入、结算、打印小票</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-warning">仓库管理员</span></td>
+            <td>库存盘点、进货管理</td>
+            <td>库存管理、商品管理</td>
+            <td>入库、调拨、盘点、查看库存预警</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ 4. 功能需求 ═══ -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>功能需求</h2>
+    </div>
+
+    <!-- 4.1 仪表盘 -->
+    <h3 id="s4-1">4.1 仪表盘 Dashboard</h3>
+    <p>系统首页，提供门店当日及当月经营快照，帮助管理者一目了然掌握核心 KPI。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>需求编号</th><th>功能点</th><th>详细描述</th><th>优先级</th></tr></thead>
+        <tbody>
+          <tr><td>DASH-01</td><td>今日销售额</td><td>统计当日所有已完成交易的总金额</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>DASH-02</td><td>当月销售额</td><td>统计本月所有已完成交易的总金额</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>DASH-03</td><td>今日订单数</td><td>统计当日完成交易笔数</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>DASH-04</td><td>商品总数</td><td>显示当前上架（is_active=true）商品总数</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>DASH-05</td><td>库存总价值</td><td>所有商品的 库存数量 × 进价 之和</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>DASH-06</td><td>低库存预警数</td><td>当前库存 ≤ 最低库存阈值的商品数量</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>DASH-07</td><td>销售趋势折线图</td><td>可选近 7/14/30/90 天，展示每日销售额与订单数双折线</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>DASH-08</td><td>热销商品柱状图</td><td>展示销售金额排名前 10 的商品</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>DASH-09</td><td>当日销售汇总卡片</td><td>实时展示当日订单数、总销售额、总折扣额</td><td><span class="tag tag-warning">中</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4.2 POS -->
+    <h3 id="s4-2">4.2 POS 收银系统</h3>
+    <p>系统核心模块，提供条码/名称快速检索、购物车管理、多支付方式结算等完整 POS 工作流。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>需求编号</th><th>功能点</th><th>详细描述</th><th>优先级</th></tr></thead>
+        <tbody>
+          <tr><td>POS-01</td><td>商品检索</td><td>支持按商品名称（模糊匹配）或条码（精确匹配）搜索，实时展示结果列表</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>POS-02</td><td>加入购物车</td><td>点击商品卡片将商品加入购物车；若商品已在车中则数量+1</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>POS-03</td><td>购物车数量调整</td><td>支持 +/- 按钮或手动输入调整购物车中各商品数量</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>POS-04</td><td>删除购物车商品</td><td>单项删除，或一键清空购物车</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>POS-05</td><td>实时价格计算</td><td>购物车变更时自动重算小计（单价×数量）、合计</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>POS-06</td><td>折扣输入</td><td>收银员可手动输入折扣金额，系统自动计算应付金额</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>POS-07</td><td>支付方式选择</td><td>支持现金、微信支付、支付宝、银行卡四种支付方式</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>POS-08</td><td>收银员信息记录</td><td>结算时录入收银员姓名，与交易绑定</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>POS-09</td><td>交易提交</td><td>生成唯一交易单号（TXN+时间戳+UUID），写入交易记录及明细</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>POS-10</td><td>自动库存扣减</td><td>交易提交成功后，对每个商品自动生成 "out" 类型库存流水并更新库存数量</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>POS-11</td><td>低库存警告</td><td>结算后若某商品库存低于最低阈值，弹窗提醒收银员</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>POS-12</td><td>今日汇总展示</td><td>侧边栏实时显示今日已完成订单数和收款总额</td><td><span class="tag tag-warning">中</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4.3 商品管理 -->
+    <h3 id="s4-3">4.3 商品管理</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>需求编号</th><th>功能点</th><th>详细描述</th><th>优先级</th></tr></thead>
+        <tbody>
+          <tr><td>PROD-01</td><td>商品列表</td><td>展示所有商品，支持按名称关键词和分类筛选</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>PROD-02</td><td>新增商品</td><td>弹窗表单录入：名称、条码、分类、售价、进价、单位、库存、最低库存、描述</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>PROD-03</td><td>编辑商品</td><td>在弹窗中修改商品任意字段</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>PROD-04</td><td>停用商品（软删除）</td><td>将 is_active 置为 false，不删除数据，保留历史销售记录关联</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>PROD-05</td><td>条码唯一校验</td><td>提交时校验条码唯一性，重复则给出提示</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>PROD-06</td><td>分类管理</td><td>创建、修改、删除商品分类；分类名称唯一</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>PROD-07</td><td>商品状态显示</td><td>列表中以标签区分 上架/停用 状态</td><td><span class="tag tag-gray">低</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4.4 库存管理 -->
+    <h3 id="s4-4">4.4 库存管理</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>需求编号</th><th>功能点</th><th>详细描述</th><th>优先级</th></tr></thead>
+        <tbody>
+          <tr><td>INV-01</td><td>库存总览列表</td><td>展示所有商品的当前库存、最低库存阈值、库存价值；支持「仅显示低库存」筛选</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>INV-02</td><td>低库存预警</td><td>当前库存 ≤ 最低库存时，行高亮显示并标注预警标签</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>INV-03</td><td>库存入库</td><td>填写入库数量和备注，生成 "in" 类型流水并累加库存</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>INV-04</td><td>库存盘点调整</td><td>输入盘点后实际数量，系统自动计算差值，生成 "adjust" 类型流水</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>INV-05</td><td>流水历史查询</td><td>查看所有或指定商品的库存变动流水，含类型、数量、时间、备注</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>INV-06</td><td>库存价值计算</td><td>每行展示：库存数量 × 进价 = 库存金额</td><td><span class="tag tag-gray">低</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4.5 交易记录 -->
+    <h3 id="s4-5">4.5 交易记录</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>需求编号</th><th>功能点</th><th>详细描述</th><th>优先级</th></tr></thead>
+        <tbody>
+          <tr><td>TXN-01</td><td>交易列表</td><td>分页展示所有交易，含交易单号、金额、支付方式、收银员、时间</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>TXN-02</td><td>交易详情</td><td>展开或弹窗查看交易明细（商品名称、数量、单价、小计）</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>TXN-03</td><td>今日汇总卡片</td><td>展示今日订单数、销售总额、折扣总额</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>TXN-04</td><td>分页加载</td><td>默认每页 20 条，支持 limit/offset 分页参数</td><td><span class="tag tag-warning">中</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4.6 报表 -->
+    <h3 id="s4-6">4.6 报表与分析</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>需求编号</th><th>功能点</th><th>图表类型</th><th>详细描述</th><th>优先级</th></tr></thead>
+        <tbody>
+          <tr><td>RPT-01</td><td>销售趋势</td><td>折线图</td><td>可选 7/14/30/90 天区间，展示每日销售额及订单数</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>RPT-02</td><td>热销商品排行</td><td>条形图</td><td>TOP 10 商品按销售金额降序排列，可配置天数</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>RPT-03</td><td>品类销售占比</td><td>饼图</td><td>各分类的销售金额占总销售额比例</td><td><span class="tag tag-warning">中</span></td></tr>
+          <tr><td>RPT-04</td><td>利润分析</td><td>数据表格</td><td>每个商品的销售收入、成本、毛利润、利润率，按利润额排序</td><td><span class="tag tag-danger">高</span></td></tr>
+          <tr><td>RPT-05</td><td>仪表盘汇总</td><td>KPI 卡片</td><td>今日/本月销售额、订单数、商品数、库存价值</td><td><span class="tag tag-danger">高</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ 5. 数据库设计 ═══ -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>数据库设计</h2>
+    </div>
+
+    <h3>5.1 ER 关系图（逻辑）</h3>
+    <div class="er-grid">
+      <div class="er-box">
+        <div class="er-title">categories</div>
+        <div class="er-body">
+          <div><span class="pk">PK</span> id</div>
+          <div>name (UNIQUE)</div>
+          <div>description</div>
+          <div>created_at</div>
+        </div>
+      </div>
+      <div class="er-box">
+        <div class="er-title">products</div>
+        <div class="er-body">
+          <div><span class="pk">PK</span> id</div>
+          <div><span class="fk">FK</span> category_id</div>
+          <div>name</div>
+          <div>barcode (UNIQUE INDEX)</div>
+          <div>price · cost · unit</div>
+          <div>stock_quantity · min_stock</div>
+          <div>is_active · created_at</div>
+        </div>
+      </div>
+      <div class="er-box">
+        <div class="er-title">transactions</div>
+        <div class="er-body">
+          <div><span class="pk">PK</span> id</div>
+          <div>transaction_no (UNIQUE)</div>
+          <div>subtotal · discount_amount</div>
+          <div>total_amount</div>
+          <div>payment_method</div>
+          <div>cashier · note</div>
+          <div>created_at</div>
+        </div>
+      </div>
+      <div class="er-box">
+        <div class="er-title">transaction_items</div>
+        <div class="er-body">
+          <div><span class="pk">PK</span> id</div>
+          <div><span class="fk">FK</span> transaction_id</div>
+          <div><span class="fk">FK</span> product_id (nullable)</div>
+          <div>product_name</div>
+          <div>quantity · unit_price</div>
+          <div>subtotal</div>
+        </div>
+      </div>
+      <div class="er-box">
+        <div class="er-title">stock_movements</div>
+        <div class="er-body">
+          <div><span class="pk">PK</span> id</div>
+          <div><span class="fk">FK</span> product_id</div>
+          <div>movement_type</div>
+          <div style="font-size:12px;color:#6b7280">in / out / adjust</div>
+          <div>quantity · note</div>
+          <div>created_at</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>5.2 表结构详细说明</h3>
+
+    <h4>categories — 商品分类表</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>字段名</th><th>类型</th><th>约束</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>INTEGER</td><td>PK, AUTO_INCREMENT</td><td>分类唯一标识</td></tr>
+          <tr><td>name</td><td>VARCHAR(100)</td><td>NOT NULL, UNIQUE</td><td>分类名称，如「饮料」「零食」</td></tr>
+          <tr><td>description</td><td>TEXT</td><td>—</td><td>分类描述</td></tr>
+          <tr><td>created_at</td><td>DATETIME</td><td>DEFAULT now()</td><td>创建时间</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>products — 商品表</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>字段名</th><th>类型</th><th>约束</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>INTEGER</td><td>PK, AUTO_INCREMENT</td><td>商品唯一标识</td></tr>
+          <tr><td>category_id</td><td>INTEGER</td><td>FK → categories.id</td><td>所属分类</td></tr>
+          <tr><td>name</td><td>VARCHAR(200)</td><td>NOT NULL</td><td>商品名称</td></tr>
+          <tr><td>barcode</td><td>VARCHAR(50)</td><td>UNIQUE INDEX</td><td>条码（EAN-13 / Code128）</td></tr>
+          <tr><td>price</td><td>FLOAT</td><td>NOT NULL</td><td>零售售价（元）</td></tr>
+          <tr><td>cost</td><td>FLOAT</td><td>NOT NULL</td><td>进货成本价（元），用于利润计算</td></tr>
+          <tr><td>unit</td><td>VARCHAR(20)</td><td>—</td><td>计量单位，如「个」「瓶」「盒」</td></tr>
+          <tr><td>stock_quantity</td><td>FLOAT</td><td>DEFAULT 0</td><td>当前库存数量</td></tr>
+          <tr><td>min_stock</td><td>FLOAT</td><td>DEFAULT 0</td><td>最低库存预警阈值</td></tr>
+          <tr><td>description</td><td>TEXT</td><td>—</td><td>商品描述</td></tr>
+          <tr><td>is_active</td><td>BOOLEAN</td><td>DEFAULT true</td><td>是否上架（软删除标志）</td></tr>
+          <tr><td>created_at</td><td>DATETIME</td><td>DEFAULT now()</td><td>创建时间</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>transactions — 交易主表</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>字段名</th><th>类型</th><th>约束</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>INTEGER</td><td>PK, AUTO_INCREMENT</td><td>交易唯一标识</td></tr>
+          <tr><td>transaction_no</td><td>VARCHAR(50)</td><td>UNIQUE</td><td>交易单号（TXNYYYYMMDDHHmmss + UUID 前8位）</td></tr>
+          <tr><td>subtotal</td><td>FLOAT</td><td>—</td><td>折扣前小计</td></tr>
+          <tr><td>discount_amount</td><td>FLOAT</td><td>DEFAULT 0</td><td>折扣金额</td></tr>
+          <tr><td>total_amount</td><td>FLOAT</td><td>NOT NULL</td><td>实付金额 = subtotal - discount</td></tr>
+          <tr><td>payment_method</td><td>VARCHAR(50)</td><td>—</td><td>现金 / 微信 / 支付宝 / 银行卡</td></tr>
+          <tr><td>cashier</td><td>VARCHAR(100)</td><td>—</td><td>收银员姓名</td></tr>
+          <tr><td>note</td><td>TEXT</td><td>—</td><td>备注</td></tr>
+          <tr><td>created_at</td><td>DATETIME</td><td>DEFAULT now()</td><td>交易时间</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>transaction_items — 交易明细表</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>字段名</th><th>类型</th><th>约束</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>INTEGER</td><td>PK, AUTO_INCREMENT</td><td>明细唯一标识</td></tr>
+          <tr><td>transaction_id</td><td>INTEGER</td><td>FK → transactions.id</td><td>所属交易</td></tr>
+          <tr><td>product_id</td><td>INTEGER</td><td>FK → products.id, nullable</td><td>关联商品（允许为空，保留历史数据）</td></tr>
+          <tr><td>product_name</td><td>VARCHAR(200)</td><td>NOT NULL</td><td>商品名称快照（防止商品被停用后丢失名称）</td></tr>
+          <tr><td>quantity</td><td>FLOAT</td><td>NOT NULL</td><td>购买数量</td></tr>
+          <tr><td>unit_price</td><td>FLOAT</td><td>NOT NULL</td><td>成交单价</td></tr>
+          <tr><td>subtotal</td><td>FLOAT</td><td>NOT NULL</td><td>小计 = quantity × unit_price</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>stock_movements — 库存流水表</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>字段名</th><th>类型</th><th>约束</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>INTEGER</td><td>PK, AUTO_INCREMENT</td><td>流水唯一标识</td></tr>
+          <tr><td>product_id</td><td>INTEGER</td><td>FK → products.id</td><td>关联商品</td></tr>
+          <tr><td>movement_type</td><td>VARCHAR(20)</td><td>NOT NULL</td><td>in（入库）/ out（销售出库）/ adjust（盘点）</td></tr>
+          <tr><td>quantity</td><td>FLOAT</td><td>NOT NULL</td><td>变动数量（正数=增加，负数=减少）</td></tr>
+          <tr><td>note</td><td>TEXT</td><td>—</td><td>变动原因/备注</td></tr>
+          <tr><td>created_at</td><td>DATETIME</td><td>DEFAULT now()</td><td>变动时间</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ 6. API 规格 ═══ -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>API 接口规格</h2>
+    </div>
+    <p>基础 URL：<code>http://localhost:8000/api</code> &nbsp;·&nbsp; 交互格式：JSON &nbsp;·&nbsp; 在线文档：<code>/docs</code>（Swagger UI）</p>
+
+    <h3>6.1 分类接口 /categories</h3>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/categories</span><span class="desc">获取所有分类列表</span></div>
+    <div class="endpoint"><span class="method m-post">POST</span><span class="path">/categories</span><span class="desc">创建新分类</span></div>
+    <div class="endpoint"><span class="method m-put">PUT</span><span class="path">/categories/{id}</span><span class="desc">更新分类信息</span></div>
+    <div class="endpoint"><span class="method m-delete">DELETE</span><span class="path">/categories/{id}</span><span class="desc">删除分类</span></div>
+
+    <h3>6.2 商品接口 /products</h3>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/products</span><span class="desc">商品列表（支持 search、category_id、active_only 参数）</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/products/{id}</span><span class="desc">获取单个商品详情</span></div>
+    <div class="endpoint"><span class="method m-post">POST</span><span class="path">/products</span><span class="desc">创建商品</span></div>
+    <div class="endpoint"><span class="method m-put">PUT</span><span class="path">/products/{id}</span><span class="desc">更新商品信息</span></div>
+    <div class="endpoint"><span class="method m-delete">DELETE</span><span class="path">/products/{id}</span><span class="desc">停用商品（软删除，置 is_active=false）</span></div>
+
+    <h3>6.3 库存接口 /inventory</h3>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/inventory</span><span class="desc">库存总览列表（支持 low_stock_only 参数）</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/inventory/alerts</span><span class="desc">获取低库存预警商品列表</span></div>
+    <div class="endpoint"><span class="method m-post">POST</span><span class="path">/inventory/adjust</span><span class="desc">库存调整（入库/盘点），生成流水记录</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/inventory/movements</span><span class="desc">库存流水历史（支持 product_id 筛选）</span></div>
+
+    <h3>6.4 交易接口 /transactions</h3>
+    <div class="endpoint"><span class="method m-post">POST</span><span class="path">/transactions</span><span class="desc">创建新交易（含明细），自动扣减库存</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/transactions</span><span class="desc">交易列表（支持 limit/offset 分页）</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/transactions/{id}</span><span class="desc">获取交易详情（含商品明细）</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/transactions/today-summary</span><span class="desc">今日销售汇总（订单数、总额、折扣额）</span></div>
+
+    <h3>6.5 报表接口 /reports</h3>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/reports/dashboard</span><span class="desc">仪表盘汇总（今日/当月 KPI，库存价值，低库存数）</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/reports/sales-trend</span><span class="desc">销售趋势（支持 days=7/14/30/90 参数）</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/reports/top-products</span><span class="desc">热销商品 TOP N（支持 days、limit 参数）</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/reports/category-breakdown</span><span class="desc">品类销售占比</span></div>
+    <div class="endpoint"><span class="method m-get">GET</span><span class="path">/reports/profit</span><span class="desc">利润分析（收入、成本、毛利润、利润率）</span></div>
+  </div>
+
+  <!-- ═══ 7. 非功能需求 ═══ -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>非功能性需求</h2>
+    </div>
+    <div class="nfr-grid">
+      <div class="nfr-card">
+        <h4>⚡ 性能需求</h4>
+        <ul>
+          <li>POS 商品搜索响应 &lt; 200ms</li>
+          <li>交易提交（含库存扣减）&lt; 500ms</li>
+          <li>报表查询（30天）&lt; 1s</li>
+          <li>前端页面首次加载 &lt; 3s</li>
+        </ul>
+      </div>
+      <div class="nfr-card">
+        <h4>🔒 数据安全</h4>
+        <ul>
+          <li>商品软删除，历史数据永不丢失</li>
+          <li>交易单号全局唯一（UUID防碰撞）</li>
+          <li>商品名称快照防数据孤儿</li>
+          <li>SQLite 原子事务保障一致性</li>
+        </ul>
+      </div>
+      <div class="nfr-card">
+        <h4>🖥️ 可用性</h4>
+        <ul>
+          <li>支持 Chrome / Edge 现代浏览器</li>
+          <li>响应式布局，适配 1280px+ 屏幕</li>
+          <li>离线本地部署，不依赖外网</li>
+          <li>一键启动，无需额外配置</li>
+        </ul>
+      </div>
+      <div class="nfr-card">
+        <h4>🔧 可维护性</h4>
+        <ul>
+          <li>前后端完全分离，独立部署</li>
+          <li>FastAPI 自动生成 Swagger 文档</li>
+          <li>Pydantic Schema 统一数据验证</li>
+          <li>SQLite → PostgreSQL 可无缝迁移</li>
+        </ul>
+      </div>
+      <div class="nfr-card">
+        <h4>📈 可扩展性</h4>
+        <ul>
+          <li>模块化 Router 结构，易于添加新接口</li>
+          <li>数据库可升级为 PostgreSQL / MySQL</li>
+          <li>前端组件化设计，页面可独立扩展</li>
+          <li>CORS 配置支持多端接入</li>
+        </ul>
+      </div>
+      <div class="nfr-card">
+        <h4>🚀 部署需求</h4>
+        <ul>
+          <li>操作系统：Windows 10/11</li>
+          <li>Python ≥ 3.9；Node.js ≥ 18</li>
+          <li>SQLite 零配置，自动创建数据库文件</li>
+          <li>支持容器化扩展（Docker-ready）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 8. 技术栈 ═══ -->
+  <div class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>技术栈规格</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="sh">🐍 后端 Backend</div>
+        <ul>
+          <li>FastAPI 0.115.0+</li>
+          <li>SQLAlchemy 2.0.35+</li>
+          <li>Pydantic 2.10.0+</li>
+          <li>Uvicorn 0.30.6+</li>
+          <li>SQLite（可换 PostgreSQL）</li>
+        </ul>
+      </div>
+      <div class="stack-card">
+        <div class="sh">⚛️ 前端 Frontend</div>
+        <ul>
+          <li>React 18.3.1</li>
+          <li>React Router 6.27.0</li>
+          <li>Axios 1.7.7</li>
+          <li>Recharts 2.13.3</li>
+          <li>Vite 5.4.10</li>
+        </ul>
+      </div>
+      <div class="stack-card">
+        <div class="sh">🗄️ 数据持久化</div>
+        <ul>
+          <li>SQLite 3（嵌入式）</li>
+          <li>文件路径：retail.db</li>
+          <li>ORM：SQLAlchemy 声明式模型</li>
+          <li>迁移：SQLAlchemy create_all</li>
+        </ul>
+      </div>
+      <div class="stack-card">
+        <div class="sh">🛠️ 开发工具</div>
+        <ul>
+          <li>Python 3.9+</li>
+          <li>Node.js 18+</li>
+          <li>Swagger UI（/docs）</li>
+          <li>Vite HMR 热重载</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 9. UI/UX ═══ -->
+  <div class="section" id="s9">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>UI/UX 设计规范</h2>
+    </div>
+
+    <h3>9.1 整体布局</h3>
+    <p>采用<strong>左侧固定导航栏 + 顶部标题栏 + 主内容区</strong>三段式布局：</p>
+    <ul style="padding-left:20px;margin:8px 0 16px;font-size:14px;">
+      <li>侧边栏宽度：220px，固定定位，含系统 Logo 和 6 个导航菜单项</li>
+      <li>顶部栏：粘性定位，展示当前页面标题和日期</li>
+      <li>主内容区：响应式 Grid 布局，卡片式设计</li>
+    </ul>
+
+    <h3>9.2 色彩规范</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>用途</th><th>色值</th><th>使用场景</th></tr></thead>
+        <tbody>
+          <tr><td>主色调</td><td><span class="tag" style="background:#4f46e5;color:#fff">#4f46e5 Indigo</span></td><td>导航栏、按钮、标题、图表主色</td></tr>
+          <tr><td>成功/入库</td><td><span class="tag" style="background:#16a34a;color:#fff">#16a34a Green</span></td><td>库存入库标签、成功提示、正利润</td></tr>
+          <tr><td>警告/低库存</td><td><span class="tag" style="background:#d97706;color:#fff">#d97706 Amber</span></td><td>低库存预警、待处理状态</td></tr>
+          <tr><td>危险/出库</td><td><span class="tag" style="background:#dc2626;color:#fff">#dc2626 Red</span></td><td>删除操作、库存不足、亏损</td></tr>
+          <tr><td>背景</td><td><span class="tag tag-gray">#f9fafb Gray-50</span></td><td>页面背景、卡片内背景</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>9.3 页面清单</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>页面</th><th>路由</th><th>核心组件</th></tr></thead>
+        <tbody>
+          <tr><td>仪表盘</td><td>/</td><td>KPI 卡片 × 6、销售折线图、热销柱状图</td></tr>
+          <tr><td>POS 收银</td><td>/pos</td><td>商品搜索框、商品网格、购物车侧栏、结算面板</td></tr>
+          <tr><td>商品管理</td><td>/products</td><td>搜索/筛选栏、商品数据表、新增/编辑 Modal</td></tr>
+          <tr><td>库存管理</td><td>/inventory</td><td>库存列表、预警高亮、调整 Modal、流水历史表</td></tr>
+          <tr><td>交易记录</td><td>/transactions</td><td>交易列表（分页）、明细展开、今日汇总卡片</td></tr>
+          <tr><td>报表分析</td><td>/reports</td><td>趋势折线图、热销条形图、品类饼图、利润分析表</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ 10. 部署 ═══ -->
+  <div class="section" id="s10">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>部署与运行环境</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>项目</th><th>规格</th></tr></thead>
+        <tbody>
+          <tr><td>操作系统</td><td>Windows 10 / Windows 11（推荐）</td></tr>
+          <tr><td>运行时</td><td>Python ≥ 3.9，Node.js ≥ 18</td></tr>
+          <tr><td>后端地址</td><td>http://localhost:8000</td></tr>
+          <tr><td>前端地址</td><td>http://localhost:5173</td></tr>
+          <tr><td>API 文档</td><td>http://localhost:8000/docs</td></tr>
+          <tr><td>数据库文件</td><td>backend/retail.db（自动创建）</td></tr>
+          <tr><td>安装脚本</td><td>install.bat（一键安装所有依赖）</td></tr>
+          <tr><td>启动脚本</td><td>start.bat（同时启动前后端）</td></tr>
+          <tr><td>CORS 配置</td><td>允许 localhost:5173、localhost:3000</td></tr>
+          <tr><td>示例数据</td><td>seed_data.py（5分类 12商品 30天交易）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ 11. 实施计划 ═══ -->
+  <div class="section" id="s11">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2>项目实施计划</h2>
+    </div>
+    <ul class="timeline">
+      <li>
+        <span class="phase">第一阶段：基础架构</span><span class="period">第 1 周</span>
+        <p>搭建 FastAPI 后端框架；设计并创建数据库表结构；配置 CORS、路由模块；创建 React + Vite 前端脚手架；实现基础 API 连通。</p>
+      </li>
+      <li>
+        <span class="phase">第二阶段：核心功能</span><span class="period">第 2–3 周</span>
+        <p>开发商品管理（CRUD + 分类）；实现 POS 收银完整流程（搜索→购物车→结算→库存扣减）；完成库存管理（入库/调整/流水）；实现交易记录查询与详情。</p>
+      </li>
+      <li>
+        <span class="phase">第三阶段：报表与优化</span><span class="period">第 4 周</span>
+        <p>开发销售趋势、热销排行、品类占比、利润分析等报表接口与图表组件；完善仪表盘 KPI 卡片；低库存预警联动；性能优化与样式打磨。</p>
+      </li>
+      <li>
+        <span class="phase">第四阶段：测试与部署</span><span class="period">第 5 周</span>
+        <p>功能完整性测试；边界场景与异常处理验证；编写启动脚本与示例数据；制作用户操作手册；生产环境部署验收。</p>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ═══ 12. 术语表 ═══ -->
+  <div class="section" id="s12">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2>术语表</h2>
+    </div>
+    <dl class="glossary">
+      <dt>POS（Point of Sale）</dt>
+      <dd>销售终端，即收银系统，完成商品扫码、计算金额、收款的全流程。</dd>
+
+      <dt>进销存</dt>
+      <dd>进货（采购）、销售、库存三者的统称管理系统。</dd>
+
+      <dt>软删除（Soft Delete）</dt>
+      <dd>不物理删除数据库记录，而是将 is_active 标志置为 false，保留历史数据关联。</dd>
+
+      <dt>EAN-13 / Code128</dt>
+      <dd>常见商品条码格式，EAN-13 为 13 位数字标准零售条码，Code128 为可变长度条码。</dd>
+
+      <dt>库存流水（Stock Movement）</dt>
+      <dd>记录每次库存变动的详细日志，包含变动类型（in/out/adjust）、数量、时间及原因。</dd>
+
+      <dt>低库存预警（Low Stock Alert）</dt>
+      <dd>当商品当前库存数量 ≤ min_stock 阈值时，系统触发高亮标记或弹窗提醒。</dd>
+
+      <dt>毛利润 / 毛利率</dt>
+      <dd>毛利润 = 销售收入 - 进货成本；毛利率 = 毛利润 ÷ 销售收入 × 100%。</dd>
+
+      <dt>CORS（Cross-Origin Resource Sharing）</dt>
+      <dd>跨域资源共享机制，允许前端（5173 端口）访问后端（8000 端口）的 API。</dd>
+
+      <dt>SQLite</dt>
+      <dd>嵌入式文件型关系数据库，零安装配置，适合单机本地部署。</dd>
+
+      <dt>FastAPI</dt>
+      <dd>基于 Python 的高性能 Web 框架，自动生成 OpenAPI（Swagger）文档，支持异步处理。</dd>
+    </dl>
+  </div>
+
+  <p style="text-align:center;color:var(--gray-500);font-size:13px;margin-top:16px;">
+    智慧零售交易系统 需求规格说明书 v1.0.0 &nbsp;·&nbsp; 生成日期：2026-06-05 &nbsp;·&nbsp; 
+  </p>
+
+</div><!-- /page -->
+</body>
+</html>
